@@ -1,0 +1,3 @@
+const CACHE='bricktrack-iphone-v2';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','index.html','app.js','manifest.json','icon-192.png','icon-512.png']))));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;if(new URL(e.request.url).origin===location.origin)e.respondWith(caches.match(e.request).then(r=>r||fetch(e.request)));else if(e.request.destination==='image')e.respondWith(caches.open(CACHE).then(async c=>{let r=await c.match(e.request);if(r)return r;r=await fetch(e.request);if(r.ok||r.type==='opaque')await c.put(e.request,r.clone());return r}))});
+
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
